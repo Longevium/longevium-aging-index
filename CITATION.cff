@@ -6,6 +6,19 @@ version: "1.4.0"
 date-released: "2026-12-10"
 license: CC-BY-NC-4.0
 repository-code: "https://github.com/Longevium/longevium-aging-index"
+abstract: >-
+  Research software for the Longevium Aging Index (LAI) and LAI+, developed and internally
+  validated in NHANES 1999-2018 with linked mortality follow-up. Analytical materials v1.4,
+  frozen scoring models v1.0. Contains the LAI and LAI+ calculator, frozen model weights (JSON),
+  a worked example with a self-check, the study analysis scripts and selected aggregate
+  reference outputs. NHANES and NCHS data are not included and are obtained from the US National
+  Center for Health Statistics.
+keywords:
+  - biological age
+  - aging clock
+  - mortality risk
+  - NHANES
+  - risk score
 authors:
   - family-names: "Golovina"
     given-names: "Veronika"
