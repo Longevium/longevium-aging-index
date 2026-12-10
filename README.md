@@ -26,5 +26,12 @@ Retain the input units in the example and the UNITS definitions in lai_calculato
 ## Analytical materials
 The code directory contains study analysis scripts. The reference directory contains selected aggregate outputs and the survey-variable audit. The file names retain analysis-package numbering; Table_S34 corresponds to manuscript Table S18. See ANALYSIS.md for inputs, recorded environments, verification targets and reproduction status. Only the local calculator checks have been executed for this distribution.
 
+## License
+Copyright © 2026 Longevium FZ-LLC.
+
+The code, the frozen LAI and LAI+ model weights (JSON), the calculator, the worked example and the documentation in this repository are licensed under the Creative Commons Attribution-NonCommercial 4.0 International License (CC BY-NC 4.0); see LICENSE. Non-commercial use, including research and verification, is permitted with attribution. Commercial use requires permission from Longevium FZ-LLC.
+
+NHANES survey data and the NCHS linked mortality files are not included in this repository and are not covered by this license; they are distributed by the US National Center for Health Statistics (see ANALYSIS.md).
+
 ## Data and citation
 Public survey and mortality data are distributed by NCHS. Links and release identifiers are in ANALYSIS.md. Cite the authors and the archived software version associated with the paper. See CITATION.cff for authorship information.
