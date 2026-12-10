@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
+*.parquet
+*.pkl
+*.xpt
+*.XPT
+*.dat
+nhanes/
+nchs/
+for_mice.csv
+.env

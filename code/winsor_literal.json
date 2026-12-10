@@ -1,0 +1,80 @@
+{
+ "winsor_literal": {
+  "crp_mgl": {
+   "lo": null,
+   "hi": 54.12640000000025
+  },
+  "rdw": {
+   "lo": null,
+   "hi": 19.8
+  },
+  "alp": {
+   "lo": null,
+   "hi": 174.0
+  },
+  "ggt": {
+   "lo": null,
+   "hi": 298.0
+  },
+  "hba1c": {
+   "lo": null,
+   "hi": 12.2
+  },
+  "nonhdl": {
+   "lo": null,
+   "hi": 285.0
+  },
+  "tg": {
+   "lo": null,
+   "hi": 734.8999999999978
+  },
+  "sbp": {
+   "lo": null,
+   "hi": 195.0
+  },
+  "whtr": {
+   "lo": null,
+   "hi": 0.8982411226589433
+  },
+  "egfr": {
+   "lo": null,
+   "hi": 127.78666135164477
+  },
+  "lymph_pct": {
+   "lo": null,
+   "hi": 56.3
+  },
+  "albumin_gl": {
+   "lo": null,
+   "hi": 50.04000000000087
+  },
+  "hdl": {
+   "lo": null,
+   "hi": 112.0
+  },
+  "vitd_ngml": {
+   "lo": null,
+   "hi": 63.30128205128205
+  },
+  "b12": {
+   "lo": null,
+   "hi": 3690.0
+  },
+  "folate_ngml": {
+   "lo": null,
+   "hi": 67.99253154403527
+  },
+  "plp": {
+   "lo": 7.2509999999999994,
+   "hi": null
+  },
+  "wbc": {
+   "lo": 3.2,
+   "hi": 14.7
+  },
+  "grip": {
+   "lo": 26.234,
+   "hi": 130.36599999999996
+  }
+ }
+}

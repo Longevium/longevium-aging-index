@@ -1,0 +1,25 @@
+feature,input,threshold_applied,transform,f_penalty,years_per_unit,years_contributed
+crp_high,CRP = 3.4 mg/L,2.1,pos(ln(CRP+0.1) − ln(2.1)); CRP in mg/L,0.510826,1.783643,0.911131
+egfr_low,creatinine = 1.05 mg/dL -> eGFR = 84.35,90.0,"pos(90 − eGFR)/10; CKD-EPI 2021, race-free",0.564753,1.685694,0.952001
+rdw_high,RDW = 14.1 %,14.5,pos(RDW − 14.5); %,0.0,1.822173,0.0
+alp_high,ALP = 118 U/L,129.0,pos(ALP − T)/10; U/L,0.0,0.020128,0.0
+ggt_high,GGT = 74 U/L,61.0,pos(ln GGT − ln T); U/L,0.193191,7.988062,1.543224
+wbc_off,WBC = 7.2 10^3/uL,11.0,pos(WBC − 11) + pos(4 − WBC); 10^3/µL,0.0,2.001667,0.0
+lymph_low,lymphocytes = 24.0 %,20.0,pos(20 − lymphocytes); %,0.0,0.719913,0.0
+albumin_low,albumin = 41.0 g/L,39.7,pos(39.7 − albumin); g/L,0.0,0.990928,0.0
+hba1c_high,HbA1c = 6.1 %,5.6,pos(HbA1c − 5.6)×10; %,5.0,0.131368,0.65684
+grip_def,"grip = 78 kg; men 50s median 89.2, SD 15.764 -> z = -0.7105",,"clip(−(grip − median)/SD, −2, +2); grip = sum of the best trial of each hand, kg",0.71046,6.61425,4.699159
+vitd_low,25(OH)D = 17.0 ng/mL,20.0,pos(ln 20 − ln 25(OH)D); ng/mL,0.162519,11.370614,1.84794
+b12_low,B12 = 320 pg/mL,180.0,pos(ln 180 − ln B12); pg/mL,0.0,2.789427,0.0
+folate_low,folate = 9.5 ng/mL,4.0,pos(ln 4 − ln folate); ng/mL,0.0,0.662336,0.0
+hdl_low,HDL-C = 38 mg/dL,40.0,pos(T − HDL-C)/5; mg/dL,0.4,1.700913,0.680365
+tg_high,TG = 210 mg/dL,150.0,pos(TG − 150)/25; mg/dL,2.4,0.026565,0.063756
+sbp_high,SBP = 138 mm Hg,120.0,pos(SBP − 120)/10; mm Hg,1.8,1.643008,2.957414
+whtr_high,waist 104 / height 178 = 0.5843,0.5,pos(WHtR − 0.5)×10,0.842697,2.004232,1.68896
+nonhdl_high,TC 226 - HDL 38 = 188 mg/dL,130.0,pos(non-HDL-C − 130)/10; mg/dL,5.8,0.802506,4.654535
+SUM = LAI_raw,sum of years_contributed,,,,,20.655325
+c (expected LAI_raw if healthy),c = a0 + a1*age + a2*1(male) = 1.076105 + 0.121917*54 + 0.834999*1,,,,,8.494622
+LAI_acceleration,LAI_raw - c,,,,,12.160703
+chronological age,54 years,,,,,
+LAI_age,chronological age + LAI_acceleration,,,,,66.160703
+note,"years_contributed is rounded to 6 dp, so summing the column gives 20.655325 against 20.655324 at full precision (8e-7 years)",,,,,

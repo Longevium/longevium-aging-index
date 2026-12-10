@@ -1,0 +1,458 @@
+{
+ "version": "LAI-B v1.0 (no vitamin B6)",
+ "seed": 20261105,
+ "source": "NHANES 1999-2018 + NCHS 2019 Public-Use Linked Mortality Files",
+ "features": [
+  {
+   "name": "crp_high",
+   "transform": "pos(ln(CRP+0.1) - ln(2.1)), CRP мг/л",
+   "threshold_m": 2.1,
+   "threshold_f": 2.1,
+   "years_per_unit": 1.783643,
+   "outcome": "all-cause",
+   "beta": 0.139434,
+   "ci95": [
+    0.081102,
+    0.197765
+   ],
+   "fmi": 0.5042,
+   "transform_en": "pos(ln(CRP+0.1) − ln(2.1)); CRP in mg/L"
+  },
+  {
+   "name": "egfr_low",
+   "transform": "pos(90 - eGFR)/10, CKD-EPI 2021 без расы",
+   "threshold_m": 90.0,
+   "threshold_f": 90.0,
+   "years_per_unit": 1.685694,
+   "outcome": "all-cause",
+   "beta": 0.131777,
+   "ci95": [
+    0.103754,
+    0.1598
+   ],
+   "fmi": 0.4485,
+   "transform_en": "pos(90 − eGFR)/10; CKD-EPI 2021, race-free"
+  },
+  {
+   "name": "rdw_high",
+   "transform": "pos(RDW - 14.5), %",
+   "threshold_m": 14.5,
+   "threshold_f": 14.5,
+   "years_per_unit": 1.822173,
+   "outcome": "all-cause",
+   "beta": 0.142446,
+   "ci95": [
+    0.078735,
+    0.206156
+   ],
+   "fmi": 0.4396,
+   "transform_en": "pos(RDW − 14.5); %"
+  },
+  {
+   "name": "alp_high",
+   "transform": "pos(ЩФ - T)/10, Ед/л",
+   "threshold_m": 129.0,
+   "threshold_f": 104.0,
+   "years_per_unit": 0.020128,
+   "outcome": "all-cause",
+   "beta": 0.001573,
+   "ci95": [
+    0.0,
+    0.020025
+   ],
+   "fmi": 0.0949,
+   "transform_en": "pos(ALP − T)/10; U/L"
+  },
+  {
+   "name": "ggt_high",
+   "transform": "pos(ln ГГТ - ln T), Ед/л",
+   "threshold_m": 61.0,
+   "threshold_f": 36.0,
+   "years_per_unit": 7.988062,
+   "outcome": "all-cause",
+   "beta": 0.624455,
+   "ci95": [
+    0.49928,
+    0.749629
+   ],
+   "fmi": 0.4874,
+   "transform_en": "pos(ln GGT − ln T); U/L"
+  },
+  {
+   "name": "wbc_off",
+   "transform": "pos(WBC - 11) + pos(4 - WBC), 10^3/мкл",
+   "threshold_m": 11.0,
+   "threshold_f": 11.0,
+   "years_per_unit": 2.001667,
+   "outcome": "all-cause",
+   "beta": 0.156477,
+   "ci95": [
+    0.081073,
+    0.231882
+   ],
+   "fmi": 0.1946,
+   "transform_en": "pos(WBC − 11) + pos(4 − WBC); 10^3/µL"
+  },
+  {
+   "name": "lymph_low",
+   "transform": "pos(20 - ЛИМФ%), %",
+   "threshold_m": 20.0,
+   "threshold_f": 20.0,
+   "years_per_unit": 0.719913,
+   "outcome": "all-cause",
+   "beta": 0.056278,
+   "ci95": [
+    0.036644,
+    0.075912
+   ],
+   "fmi": 0.2343,
+   "transform_en": "pos(20 − lymphocytes); %"
+  },
+  {
+   "name": "albumin_low",
+   "transform": "pos(39.7 - альбумин), г/л",
+   "threshold_m": 39.7,
+   "threshold_f": 39.7,
+   "years_per_unit": 0.990928,
+   "outcome": "all-cause",
+   "beta": 0.077464,
+   "ci95": [
+    0.047069,
+    0.107859
+   ],
+   "fmi": 0.3201,
+   "transform_en": "pos(39.7 − albumin); g/L"
+  },
+  {
+   "name": "hba1c_high",
+   "transform": "pos(HbA1c - 5.6)*10, %",
+   "threshold_m": 5.6,
+   "threshold_f": 5.6,
+   "years_per_unit": 0.131368,
+   "outcome": "all-cause",
+   "beta": 0.010269,
+   "ci95": [
+    0.006429,
+    0.01411
+   ],
+   "fmi": 0.3078,
+   "transform_en": "pos(HbA1c − 5.6)×10; %"
+  },
+  {
+   "name": "grip_def",
+   "transform": "clip(-(хват - медиана)/SD, -2, +2); хват = сумма лучших попыток обеих рук, кг",
+   "threshold_m": null,
+   "threshold_f": null,
+   "years_per_unit": 6.61425,
+   "outcome": "all-cause",
+   "beta": 0.517059,
+   "ci95": [
+    0.3912,
+    0.642918
+   ],
+   "fmi": 0.9487,
+   "transform_en": "clip(−(grip − median)/SD, −2, +2); grip = sum of the best trial of each hand, kg"
+  },
+  {
+   "name": "vitd_low",
+   "transform": "pos(ln 20 - ln 25(OH)D), нг/мл",
+   "threshold_m": 20.0,
+   "threshold_f": 20.0,
+   "years_per_unit": 11.370614,
+   "outcome": "all-cause",
+   "beta": 0.888881,
+   "ci95": [
+    0.707815,
+    1.069947
+   ],
+   "fmi": 0.5216,
+   "transform_en": "pos(ln 20 − ln 25(OH)D); ng/mL"
+  },
+  {
+   "name": "b12_low",
+   "transform": "pos(ln 180 - ln B12), пг/мл",
+   "threshold_m": 180.0,
+   "threshold_f": 180.0,
+   "years_per_unit": 2.789427,
+   "outcome": "all-cause",
+   "beta": 0.218059,
+   "ci95": [
+    0.0,
+    0.571425
+   ],
+   "fmi": 0.3968,
+   "transform_en": "pos(ln 180 − ln B12); pg/mL"
+  },
+  {
+   "name": "folate_low",
+   "transform": "pos(ln 4 - ln фолат), нг/мл",
+   "threshold_m": 4.0,
+   "threshold_f": 4.0,
+   "years_per_unit": 0.662336,
+   "outcome": "all-cause",
+   "beta": 0.051777,
+   "ci95": [
+    0.0,
+    0.139777
+   ],
+   "fmi": 0.2979,
+   "transform_en": "pos(ln 4 − ln folate); ng/mL"
+  },
+  {
+   "name": "hdl_low",
+   "transform": "pos(T - ЛПВП)/5, мг/дл",
+   "threshold_m": 40.0,
+   "threshold_f": 50.0,
+   "years_per_unit": 1.700913,
+   "outcome": "CVD",
+   "beta": 0.136182,
+   "ci95": [
+    0.079925,
+    0.192438
+   ],
+   "fmi": 0.1748,
+   "transform_en": "pos(T − HDL-C)/5; mg/dL"
+  },
+  {
+   "name": "tg_high",
+   "transform": "pos(ТГ - 150)/25, мг/дл",
+   "threshold_m": 150.0,
+   "threshold_f": 150.0,
+   "years_per_unit": 0.026565,
+   "outcome": "CVD",
+   "beta": 0.002127,
+   "ci95": [
+    0.0,
+    0.013296
+   ],
+   "fmi": 0.4847,
+   "transform_en": "pos(TG − 150)/25; mg/dL"
+  },
+  {
+   "name": "sbp_high",
+   "transform": "pos(САД - 120)/10, мм рт. ст.",
+   "threshold_m": 120.0,
+   "threshold_f": 120.0,
+   "years_per_unit": 1.643008,
+   "outcome": "CVD",
+   "beta": 0.131545,
+   "ci95": [
+    0.094296,
+    0.168795
+   ],
+   "fmi": 0.1894,
+   "transform_en": "pos(SBP − 120)/10; mm Hg"
+  },
+  {
+   "name": "whtr_high",
+   "transform": "pos(WHtR - 0.5)*10",
+   "threshold_m": 0.5,
+   "threshold_f": 0.5,
+   "years_per_unit": 2.004232,
+   "outcome": "CVD",
+   "beta": 0.160466,
+   "ci95": [
+    0.079527,
+    0.241406
+   ],
+   "fmi": 0.1993,
+   "transform_en": "pos(WHtR − 0.5)×10"
+  },
+  {
+   "name": "nonhdl_high",
+   "transform": "pos(не-ЛПВП - 130)/10, мг/дл",
+   "threshold_m": 130.0,
+   "threshold_f": 130.0,
+   "years_per_unit": 0.802506,
+   "outcome": "external (CTT)",
+   "beta": 0.064252,
+   "ci95": [
+    null,
+    null
+   ],
+   "fmi": null,
+   "transform_en": "pos(non-HDL-C − 130)/10; mg/dL"
+  }
+ ],
+ "gamma_all": 0.078174,
+ "gamma_cv": 0.080064,
+ "lambda_A": 3.0,
+ "lambda_B": 1.0,
+ "center": {
+  "a0": 1.076105,
+  "a1": 0.121917,
+  "a2": 0.834999
+ },
+ "center_note": "подогнано на здоровой подгруппе обучающей части, импутация без исхода",
+ "winsor": {
+  "crp_mgl": {
+   "lo": null,
+   "hi": 54.12640000000025
+  },
+  "rdw": {
+   "lo": null,
+   "hi": 19.8
+  },
+  "alp": {
+   "lo": null,
+   "hi": 174.0
+  },
+  "ggt": {
+   "lo": null,
+   "hi": 298.0
+  },
+  "hba1c": {
+   "lo": null,
+   "hi": 12.2
+  },
+  "nonhdl": {
+   "lo": null,
+   "hi": 285.0
+  },
+  "tg": {
+   "lo": null,
+   "hi": 734.8999999999978
+  },
+  "sbp": {
+   "lo": null,
+   "hi": 195.0
+  },
+  "whtr": {
+   "lo": null,
+   "hi": 0.8982411226589433
+  },
+  "egfr": {
+   "lo": 21.553240932066185,
+   "hi": null
+  },
+  "lymph_pct": {
+   "lo": 10.5,
+   "hi": null
+  },
+  "albumin_gl": {
+   "lo": 32.0,
+   "hi": null
+  },
+  "hdl": {
+   "lo": 24.0,
+   "hi": null
+  },
+  "vitd_ngml": {
+   "lo": 6.089743589743589,
+   "hi": null
+  },
+  "b12": {
+   "lo": 131.0,
+   "hi": null
+  },
+  "folate_ngml": {
+   "lo": 3.7403500000000003,
+   "hi": null
+  },
+  "wbc": {
+   "lo": 3.2,
+   "hi": 14.7
+  },
+  "grip": {
+   "lo": 26.234,
+   "hi": 130.36599999999996
+  }
+ },
+ "grip_ref": {
+  "0_30": {
+   "median": 61.4,
+   "sd": 10.305265197954935,
+   "n": 820
+  },
+  "0_40": {
+   "median": 60.0,
+   "sd": 10.541537130418629,
+   "n": 874
+  },
+  "0_50": {
+   "median": 55.599999999999994,
+   "sd": 9.878287083493992,
+   "n": 827
+  },
+  "0_60": {
+   "median": 51.900000000000006,
+   "sd": 8.797375500565307,
+   "n": 784
+  },
+  "0_70": {
+   "median": 46.27277444976287,
+   "sd": 9.320070113583968,
+   "n": 475
+  },
+  "1_30": {
+   "median": 98.1,
+   "sd": 17.066955140565426,
+   "n": 854
+  },
+  "1_40": {
+   "median": 94.8148204062054,
+   "sd": 15.256475125200621,
+   "n": 806
+  },
+  "1_50": {
+   "median": 89.2,
+   "sd": 15.764438218601681,
+   "n": 789
+  },
+  "1_60": {
+   "median": 84.0,
+   "sd": 15.337280162540614,
+   "n": 774
+  },
+  "1_70": {
+   "median": 74.2819005134712,
+   "sd": 13.603857900927645,
+   "n": 432
+  }
+ },
+ "version_en": "LAI-B v1.0 (without vitamin B6)",
+ "center_note_en": "fitted on the healthy subgroup of the training split, imputation without the outcome",
+ "validated_age_range": [
+  30,
+  80
+ ],
+ "age_policy": {
+  "computable_from": 18,
+  "validated_age_range": "30 <= age < 80 (upper bound exclusive)",
+  "outside_validated_range": "index is still computed; result carries out_of_validated_range = true",
+  "centering": "c = a0 + a1*age + a2*1(male) is extrapolated linearly outside the validated range",
+  "grip_reference": "decade clamped to the nearest available decade (30 below, 70 above)",
+  "patient_report": "LAI age is shown only for 30 <= age < 80; outside that range report acceleration for tracking only"
+ },
+ "grip_ref_note_en": "keys are '<sex>_<age decade>', sex coded 0 = women, 1 = men; decades 30-70 only, clamped to the nearest available decade outside that range; median and SD are the survey-weighted reference values of combined grip strength (kg)",
+ "completeness_policy": {
+  "all_index_measures_are_mandatory": true,
+  "missing_feature_behaviour": "penalty set to 0, which UNDERSTATES the index",
+  "max_understatement_years": "sum over missing features of (largest attainable penalty x years_per_unit); the largest attainable penalty uses the winsorisation bounds (Table S14), the larger of the two arms for wbc_off, and 2.0 for grip_def",
+  "threshold_years": 1.0,
+  "at_or_below_threshold": "LAI age is reported with a note naming the missing tests",
+  "above_threshold": "incomplete_panel = true, LAI_age_for_report = null, result lists the tests to obtain",
+  "features_whose_absence_alone_stays_within_1_year": [
+   "folate_low",
+   "alp_high",
+   "tg_high",
+   "b12_low"
+  ]
+ },
+ "implausible_value_policy": {
+  "ranges_checked_in_primary_units": true,
+  "behaviour": "result lists implausible_values and sets LAI_age_for_report = null until corrected; LAI_raw, LAI_accel and LAI_age are still returned so the record can be stored",
+  "rationale": "a value given in the wrong unit is still used by the formula after winsorisation and can shift LAI age by several years (albumin 4.1 submitted as g/L overstates it by 7.6 years)",
+  "alternative_unit_keys": [
+   "creat_umol",
+   "tc_mmol",
+   "hdl_mmol",
+   "tg_mmol",
+   "vitd_nmol",
+   "b12_pmol",
+   "folate_nmol",
+   "hba1c_mmolmol",
+   "albumin_gdl"
+  ]
+ }
+}

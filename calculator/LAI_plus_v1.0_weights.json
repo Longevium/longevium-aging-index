@@ -1,0 +1,345 @@
+{
+ "version": "LAI-B+ v1.0 (PHQ-9 and sleep; no vitamin B6)",
+ "seed": 20261105,
+ "cycles": "2005-2018",
+ "gamma_plus": 0.07757465995788368,
+ "lambda_plus": 1.0,
+ "center": {
+  "a0": 3.677675,
+  "a1": 0.097192,
+  "a2": 0.485875
+ },
+ "center_note_en": "fitted on the healthy subgroup of the training split, imputation without the outcome",
+ "validated_age_range": [
+  30,
+  80
+ ],
+ "age_policy": {
+  "computable_from": 18,
+  "validated_age_range": "30 <= age < 80 (upper bound exclusive)",
+  "outside_validated_range": "index is still computed; result carries out_of_validated_range = true",
+  "centering": "c = a0 + a1*age + a2*1(male) is extrapolated linearly outside the validated range",
+  "grip_reference": "decade clamped to the nearest available decade (30 below, 70 above)",
+  "patient_report": "LAI age is shown only for 30 <= age < 80; outside that range report acceleration for tracking only"
+ },
+ "winsor": {
+  "crp_mgl": {
+   "lo": null,
+   "hi": 54.12640000000025
+  },
+  "rdw": {
+   "lo": null,
+   "hi": 19.8
+  },
+  "alp": {
+   "lo": null,
+   "hi": 174.0
+  },
+  "ggt": {
+   "lo": null,
+   "hi": 298.0
+  },
+  "hba1c": {
+   "lo": null,
+   "hi": 12.2
+  },
+  "nonhdl": {
+   "lo": null,
+   "hi": 285.0
+  },
+  "tg": {
+   "lo": null,
+   "hi": 734.8999999999978
+  },
+  "sbp": {
+   "lo": null,
+   "hi": 195.0
+  },
+  "whtr": {
+   "lo": null,
+   "hi": 0.8982411226589433
+  },
+  "egfr": {
+   "lo": 21.553240932066185,
+   "hi": null
+  },
+  "lymph_pct": {
+   "lo": 10.5,
+   "hi": null
+  },
+  "albumin_gl": {
+   "lo": 32.0,
+   "hi": null
+  },
+  "hdl": {
+   "lo": 24.0,
+   "hi": null
+  },
+  "vitd_ngml": {
+   "lo": 6.089743589743589,
+   "hi": null
+  },
+  "b12": {
+   "lo": 131.0,
+   "hi": null
+  },
+  "folate_ngml": {
+   "lo": 3.7403500000000003,
+   "hi": null
+  },
+  "wbc": {
+   "lo": 3.2,
+   "hi": 14.7
+  },
+  "grip": {
+   "lo": 26.234,
+   "hi": 130.36599999999996
+  }
+ },
+ "grip_ref": {
+  "0_30": {
+   "median": 61.4,
+   "sd": 10.305265197954935,
+   "n": 820
+  },
+  "0_40": {
+   "median": 60.0,
+   "sd": 10.541537130418629,
+   "n": 874
+  },
+  "0_50": {
+   "median": 55.599999999999994,
+   "sd": 9.878287083493992,
+   "n": 827
+  },
+  "0_60": {
+   "median": 51.900000000000006,
+   "sd": 8.797375500565307,
+   "n": 784
+  },
+  "0_70": {
+   "median": 46.27277444976287,
+   "sd": 9.320070113583968,
+   "n": 475
+  },
+  "1_30": {
+   "median": 98.1,
+   "sd": 17.066955140565426,
+   "n": 854
+  },
+  "1_40": {
+   "median": 94.8148204062054,
+   "sd": 15.256475125200621,
+   "n": 806
+  },
+  "1_50": {
+   "median": 89.2,
+   "sd": 15.764438218601681,
+   "n": 789
+  },
+  "1_60": {
+   "median": 84.0,
+   "sd": 15.337280162540614,
+   "n": 774
+  },
+  "1_70": {
+   "median": 74.2819005134712,
+   "sd": 13.603857900927645,
+   "n": 432
+  }
+ },
+ "features": [
+  {
+   "name": "crp_high",
+   "transform_en": "pos(ln(CRP+0.1) − ln(2.1)); CRP in mg/L",
+   "threshold_m": 2.1,
+   "threshold_f": 2.1,
+   "years_per_unit": 1.531259,
+   "outcome": "all-cause"
+  },
+  {
+   "name": "egfr_low",
+   "transform_en": "pos(90 − eGFR)/10; CKD-EPI 2021, race-free",
+   "threshold_m": 90.0,
+   "threshold_f": 90.0,
+   "years_per_unit": 1.520158,
+   "outcome": "all-cause"
+  },
+  {
+   "name": "rdw_high",
+   "transform_en": "pos(RDW − 14.5); %",
+   "threshold_m": 14.5,
+   "threshold_f": 14.5,
+   "years_per_unit": 2.291628,
+   "outcome": "all-cause"
+  },
+  {
+   "name": "alp_high",
+   "transform_en": "pos(ALP − T)/10; U/L",
+   "threshold_m": 129.0,
+   "threshold_f": 104.0,
+   "years_per_unit": 0.392193,
+   "outcome": "all-cause"
+  },
+  {
+   "name": "ggt_high",
+   "transform_en": "pos(ln GGT − ln T); U/L",
+   "threshold_m": 61.0,
+   "threshold_f": 36.0,
+   "years_per_unit": 7.75799,
+   "outcome": "all-cause"
+  },
+  {
+   "name": "wbc_off",
+   "transform_en": "pos(WBC − 11) + pos(4 − WBC); 10^3/µL",
+   "threshold_m": 11.0,
+   "threshold_f": 11.0,
+   "years_per_unit": 2.420127,
+   "outcome": "all-cause"
+  },
+  {
+   "name": "lymph_low",
+   "transform_en": "pos(20 − lymphocytes); %",
+   "threshold_m": 20.0,
+   "threshold_f": 20.0,
+   "years_per_unit": 0.922698,
+   "outcome": "all-cause"
+  },
+  {
+   "name": "albumin_low",
+   "transform_en": "pos(39.7 − albumin); g/L",
+   "threshold_m": 39.7,
+   "threshold_f": 39.7,
+   "years_per_unit": 1.331105,
+   "outcome": "all-cause"
+  },
+  {
+   "name": "hba1c_high",
+   "transform_en": "pos(HbA1c − 5.6)×10; %",
+   "threshold_m": 5.6,
+   "threshold_f": 5.6,
+   "years_per_unit": 0.112059,
+   "outcome": "all-cause"
+  },
+  {
+   "name": "grip_def",
+   "transform_en": "clip(−(grip − median)/SD, −2, +2); grip = sum of the best trial of each hand, kg",
+   "threshold_m": null,
+   "threshold_f": null,
+   "years_per_unit": 6.432056,
+   "outcome": "all-cause"
+  },
+  {
+   "name": "vitd_low",
+   "transform_en": "pos(ln 20 − ln 25(OH)D); ng/mL",
+   "threshold_m": 20.0,
+   "threshold_f": 20.0,
+   "years_per_unit": 12.569743,
+   "outcome": "all-cause"
+  },
+  {
+   "name": "b12_low",
+   "transform_en": "pos(ln 180 − ln B12); pg/mL",
+   "threshold_m": 180.0,
+   "threshold_f": 180.0,
+   "years_per_unit": 2.075108,
+   "outcome": "all-cause"
+  },
+  {
+   "name": "folate_low",
+   "transform_en": "pos(ln 4 − ln folate); ng/mL",
+   "threshold_m": 4.0,
+   "threshold_f": 4.0,
+   "years_per_unit": 0.293487,
+   "outcome": "all-cause"
+  },
+  {
+   "name": "phq9_high",
+   "transform_en": "pos(PHQ-9 total - 4)/5; points",
+   "threshold_m": 4.0,
+   "threshold_f": 4.0,
+   "years_per_unit": 2.208859,
+   "outcome": "all-cause"
+  },
+  {
+   "name": "sleep_off",
+   "transform_en": "pos(7 - sleep) + pos(sleep - 9); hours per night",
+   "threshold_m": null,
+   "threshold_f": null,
+   "years_per_unit": 1.862142,
+   "outcome": "all-cause"
+  },
+  {
+   "name": "hdl_low",
+   "transform_en": "pos(T − HDL-C)/5; mg/dL",
+   "threshold_m": 40.0,
+   "threshold_f": 50.0,
+   "years_per_unit": 1.700913,
+   "outcome": "CVD"
+  },
+  {
+   "name": "tg_high",
+   "transform_en": "pos(TG − 150)/25; mg/dL",
+   "threshold_m": 150.0,
+   "threshold_f": 150.0,
+   "years_per_unit": 0.026565,
+   "outcome": "CVD"
+  },
+  {
+   "name": "sbp_high",
+   "transform_en": "pos(SBP − 120)/10; mm Hg",
+   "threshold_m": 120.0,
+   "threshold_f": 120.0,
+   "years_per_unit": 1.643008,
+   "outcome": "CVD"
+  },
+  {
+   "name": "whtr_high",
+   "transform_en": "pos(WHtR − 0.5)×10",
+   "threshold_m": 0.5,
+   "threshold_f": 0.5,
+   "years_per_unit": 2.004232,
+   "outcome": "CVD"
+  },
+  {
+   "name": "nonhdl_high",
+   "transform_en": "pos(non-HDL-C − 130)/10; mg/dL",
+   "threshold_m": 130.0,
+   "threshold_f": 130.0,
+   "years_per_unit": 0.802506,
+   "outcome": "external (CTT)"
+  }
+ ],
+ "note_en": "PHQ-9 is available from 2005 onward, so LAI-B+ is defined on cycles 2005-2018. Use LAI_B_v1.0_weights.json when the questionnaire items are unavailable. The calculator requires phq9 and sleep_h when this file is used and raises an explicit error if either is absent.",
+ "grip_ref_note_en": "keys are '<sex>_<age decade>', sex coded 0 = women, 1 = men; decades 30-70 only, clamped to the nearest available decade outside that range; median and SD are the survey-weighted reference values of combined grip strength (kg)",
+ "completeness_policy": {
+  "all_index_measures_are_mandatory": true,
+  "missing_feature_behaviour": "penalty set to 0, which UNDERSTATES the index",
+  "max_understatement_years": "sum over missing features of (largest attainable penalty x years_per_unit); the largest attainable penalty uses the winsorisation bounds (Table S14), the larger of the two arms for wbc_off, and 2.0 for grip_def",
+  "threshold_years": 1.0,
+  "at_or_below_threshold": "LAI age is reported with a note naming the missing tests",
+  "above_threshold": "incomplete_panel = true, LAI_age_for_report = null, result lists the tests to obtain",
+  "features_whose_absence_alone_stays_within_1_year": [
+   "folate_low",
+   "tg_high",
+   "b12_low"
+  ],
+  "note_en": "List and values are specific to the LAI-B+ weights: folate 0.02 years, triglycerides 0.62, B12 0.66. Alkaline phosphatase is NOT in this list for LAI-B+ — its weight here is 0.392 years per unit against 0.020 in LAI-B, so its absence costs 1.76 years in men and 2.75 in women. The corresponding LAI-B list has four entries."
+ },
+ "implausible_value_policy": {
+  "ranges_checked_in_primary_units": true,
+  "behaviour": "result lists implausible_values and sets LAI_age_for_report = null until corrected; LAI_raw, LAI_accel and LAI_age are still returned so the record can be stored",
+  "rationale": "a value given in the wrong unit is still used by the formula after winsorisation and can shift LAI age by several years (albumin 4.1 submitted as g/L overstates it by 7.6 years)",
+  "alternative_unit_keys": [
+   "creat_umol",
+   "tc_mmol",
+   "hdl_mmol",
+   "tg_mmol",
+   "vitd_nmol",
+   "b12_pmol",
+   "folate_nmol",
+   "hba1c_mmolmol",
+   "albumin_gdl"
+  ]
+ }
+}

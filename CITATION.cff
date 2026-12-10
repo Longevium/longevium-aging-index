@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "Please cite this archived release when using the software."
+title: "Longevium Aging Index: LAI and LAI+ calculators and NHANES analysis code"
+type: software
+version: "1.4"
+authors:
+  - family-names: "Golovina"
+    given-names: "Veronika"
+    orcid: "https://orcid.org/0000-0002-8719-7154"
+  - family-names: "Butova"
+    given-names: "Kseniia"
+    orcid: "https://orcid.org/0009-0007-8608-0230"
+  - family-names: "Shayakhmetov"
+    given-names: "Sergey"
+    orcid: "https://orcid.org/0009-0000-4695-0464"
+  - family-names: "Heider"
+    given-names: "Marina"
+    orcid: "https://orcid.org/0009-0004-2810-0334"
+  - family-names: "Karakhanov"
+    given-names: "Gani"
+    orcid: "https://orcid.org/0009-0007-8849-0110"
